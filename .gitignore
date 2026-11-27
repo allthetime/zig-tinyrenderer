@@ -1,0 +1,5 @@
+tinyrenderer/
+.zig-cache/
+zig-out/
+zig-pkg/
+src/sdl3_gen.zig
