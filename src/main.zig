@@ -4,15 +4,27 @@ const Io = std.Io;
 const gfx = @import("gfx");
 const graphics = @import("graphics.zig");
 const Canvas = @import("canvas.zig").Canvas;
+const obj = @import("obj_parse.zig");
 
-pub fn main() !void {
+pub fn main(init: std.process.Init) !void {
     const width = 64;
     const height = 64;
+
+    const io = init.io;
+    const gpa = init.arena;
 
     var display = try graphics.Display.init("gfx", width, height);
     defer display.deinit();
 
-    const allocator = std.heap.page_allocator;
+    const allocator = gpa.allocator();
+
+    const obj_bytes = try std.Io.Dir.cwd().readFileAlloc(
+        io,
+        "./tinyrenderer/obj/african_head/african_head.obj",
+        allocator,
+        .unlimited,
+    );
+    _ = try obj.parse(allocator, obj_bytes);
 
     var canvas = try Canvas.init(allocator, @intCast(width), @intCast(height));
     defer canvas.deinit(allocator);
