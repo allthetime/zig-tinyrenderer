@@ -7,8 +7,8 @@ const Canvas = @import("canvas.zig").Canvas;
 const obj = @import("obj_parse.zig");
 
 pub fn main(init: std.process.Init) !void {
-    const width = 64;
-    const height = 64;
+    const width = 256;
+    const height = 256;
 
     const io = init.io;
     const gpa = init.arena;
