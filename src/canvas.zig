@@ -1,6 +1,7 @@
 const std = @import("std");
 
 const BLACK: [4]u8 = .{ 0, 0, 0, 255 };
+const WHITE: [4]u8 = .{ 255, 255, 255, 255 };
 
 pub const Canvas = struct {
     width: i32,
@@ -67,5 +68,27 @@ pub const Canvas = struct {
             const y: i32 = @round(ay_f + t * dy);
             self.set_pixel(if (steep) .{ y, x } else .{ x, y }, color);
         }
+    }
+
+    pub fn draw_triangle(self: *Canvas, a: [2]i32, b: [2]i32, c: [2]i32) void {
+        const ax, const ay = a;
+        const bx, const by = b;
+        const cx, const cy = c;
+        self.draw_line(
+            .{ ax, ay },
+            .{ bx, by },
+            WHITE,
+        );
+        self.draw_line(
+            .{ cx, cy },
+            .{ bx, by },
+            WHITE,
+        );
+
+        self.draw_line(
+            .{ cx, cy },
+            .{ ax, ay },
+            WHITE,
+        );
     }
 };
